@@ -1,0 +1,49 @@
+{
+    "name": "EligibilityCheck",
+    "type": "object",
+    "properties": {
+        "age": {
+            "type": "number"
+        },
+        "weight": {
+            "type": "number"
+        },
+        "hemoglobin": {
+            "type": "number"
+        },
+        "last_donated": {
+            "type": "string",
+            "format": "date"
+        },
+        "has_chronic_disease": {
+            "type": "boolean",
+            "default": false
+        },
+        "is_pregnant": {
+            "type": "boolean",
+            "default": false
+        },
+        "recent_surgery": {
+            "type": "boolean",
+            "default": false
+        },
+        "recent_tattoo": {
+            "type": "boolean",
+            "default": false
+        },
+        "on_medication": {
+            "type": "boolean",
+            "default": false
+        },
+        "result": {
+            "type": "boolean"
+        },
+        "reasons": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "age",
+        "weight"
+    ]
+}

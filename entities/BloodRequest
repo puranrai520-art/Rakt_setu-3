@@ -1,0 +1,59 @@
+{
+  "name": "BloodRequest",
+  "type": "object",
+  "properties": {
+    "patient_name": {
+      "type": "string"
+    },
+    "blood_group": {
+      "type": "string",
+      "enum": [
+        "A+",
+        "A-",
+        "B+",
+        "B-",
+        "AB+",
+        "AB-",
+        "O+",
+        "O-"
+      ]
+    },
+    "units_needed": {
+      "type": "number",
+      "default": 1
+    },
+    "hospital_name": {
+      "type": "string"
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "urgent",
+        "normal"
+      ],
+      "default": "urgent"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "fulfilled",
+        "cancelled"
+      ],
+      "default": "open"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "patient_name",
+    "blood_group",
+    "hospital_name",
+    "contact_phone"
+  ]
+}

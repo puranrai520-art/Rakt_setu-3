@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --font-display: 'Playfair Display', serif;
+        --font-body: 'DM Sans', sans-serif;
+
+        --background: 0 0% 4%;
+        --foreground: 0 0% 95%;
+        --card: 0 0% 7%;
+        --card-foreground: 0 0% 95%;
+        --popover: 0 0% 7%;
+        --popover-foreground: 0 0% 95%;
+        --primary: 351 85% 44%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 0% 12%;
+        --secondary-foreground: 0 0% 90%;
+        --muted: 0 0% 12%;
+        --muted-foreground: 0 0% 55%;
+        --accent: 351 85% 44%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14%;
+        --input: 0 0% 14%;
+        --ring: 351 85% 44%;
+        --chart-1: 351 85% 44%;
+        --chart-2: 351 70% 55%;
+        --chart-3: 351 60% 35%;
+        --chart-4: 0 0% 50%;
+        --chart-5: 351 90% 65%;
+        --radius: 0.75rem;
+        --sidebar-background: 0 0% 5%;
+        --sidebar-foreground: 0 0% 90%;
+        --sidebar-primary: 351 85% 44%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 0 0% 12%;
+        --sidebar-accent-foreground: 0 0% 90%;
+        --sidebar-border: 0 0% 14%;
+        --sidebar-ring: 351 85% 44%;
+    }
+
+    .dark {
+        --background: 0 0% 4%;
+        --foreground: 0 0% 95%;
+        --card: 0 0% 7%;
+        --card-foreground: 0 0% 95%;
+        --popover: 0 0% 7%;
+        --popover-foreground: 0 0% 95%;
+        --primary: 351 85% 44%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 0% 12%;
+        --secondary-foreground: 0 0% 90%;
+        --muted: 0 0% 12%;
+        --muted-foreground: 0 0% 55%;
+        --accent: 351 85% 44%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14%;
+        --input: 0 0% 14%;
+        --ring: 351 85% 44%;
+        --chart-1: 351 85% 44%;
+        --chart-2: 351 70% 55%;
+        --chart-3: 351 60% 35%;
+        --chart-4: 0 0% 50%;
+        --chart-5: 351 90% 65%;
+        --sidebar-background: 0 0% 5%;
+        --sidebar-foreground: 0 0% 90%;
+        --sidebar-primary: 351 85% 44%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 0 0% 12%;
+        --sidebar-accent-foreground: 0 0% 90%;
+        --sidebar-border: 0 0% 14%;
+        --sidebar-ring: 351 85% 44%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(0 0% 7%);
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(351 85% 44%);
+    border-radius: 3px;
+}
+
+/* Pulse animation for emergency */
+@keyframes pulse-red {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(200, 16, 46, 0);
+    }
+}
+
+.pulse-red {
+    animation: pulse-red 2s infinite;
+}

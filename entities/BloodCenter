@@ -1,0 +1,32 @@
+{
+    "name": "BloodCenter",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Blood center name"
+        },
+        "district": {
+            "type": "string"
+        },
+        "type": {
+            "type": "string",
+            "enum": [
+                "Charitable",
+                "Hospital Based",
+                "Private",
+                "Government"
+            ],
+            "description": "Type of blood center"
+        },
+        "contact_person": {
+            "type": "string"
+        },
+        "mobile": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "name"
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "name": "Donation",
+    "type": "object",
+    "properties": {
+        "donor_name": {
+            "type": "string"
+        },
+        "donor_email": {
+            "type": "string"
+        },
+        "blood_group": {
+            "type": "string",
+            "enum": [
+                "A+",
+                "A-",
+                "B+",
+                "B-",
+                "AB+",
+                "AB-",
+                "O+",
+                "O-"
+            ]
+        },
+        "units": {
+            "type": "number",
+            "default": 1
+        },
+        "hospital_name": {
+            "type": "string"
+        },
+        "request_id": {
+            "type": "string"
+        },
+        "donated_at": {
+            "type": "string",
+            "format": "date"
+        }
+    },
+    "required": [
+        "donor_name",
+        "blood_group"
+    ]
+}

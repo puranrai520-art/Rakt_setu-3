@@ -1,0 +1,39 @@
+{
+  "name": "Hospital",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Hospital name"
+    },
+    "location": {
+      "type": "string",
+      "description": "Area/locality"
+    },
+    "city": {
+      "type": "string",
+      "default": "Kanpur"
+    },
+    "state": {
+      "type": "string",
+      "default": "Uttar Pradesh"
+    },
+    "address": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "has_blood_bank": {
+      "type": "boolean",
+      "default": false
+    },
+    "emergency_available": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name"
+  ]
+}
