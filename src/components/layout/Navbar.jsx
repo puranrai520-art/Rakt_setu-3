@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Droplets, Home, Search, Building2, HeartPulse, Bot, LayoutDashboard, Users, LogIn } from 'lucide-react';
+import { Menu, X, Droplets, Home, Search, Building2, HeartPulse, Bot, LayoutDashboard, Users, LogIn, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
 
@@ -11,6 +11,7 @@ const navLinks = [
     { label: 'Eligibility', path: '/Eligibility', icon: HeartPulse },
     { label: 'AI Assistant', path: '/AIAssistant', icon: Bot },
     { label: 'Dashboard', path: '/Dashboard', icon: LayoutDashboard },
+    { label: 'Hospital Panel', path: '/HospitalDashboard', icon: Activity },
     { label: 'Team', path: '/Team', icon: Users },
 ];
 

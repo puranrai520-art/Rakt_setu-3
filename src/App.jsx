@@ -15,6 +15,7 @@ import Eligibility from '@/pages/Eligibility';
 import AIAssistant from '@/pages/AIAssistant';
 import Team from '@/pages/team';
 import Dashboard from '@/pages/Dashboard';
+import HospitalDashboard from '@/pages/HospitalDashboard';
 
 const AuthenticatedApp = () => {
     const { isLoadingAuth } = useAuth();
@@ -71,6 +72,7 @@ const AuthenticatedApp = () => {
                 <Route path="/AIAssistant" element={<AIAssistant />} />
                 <Route path="/Team" element={<Team />} />
                 <Route path="/Dashboard" element={<Dashboard />} />
+                <Route path="/HospitalDashboard" element={<HospitalDashboard />} />
             </Route>
             <Route path="*" element={<PageNotFound />} />
         </Routes>

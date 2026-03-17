@@ -60,7 +60,10 @@ export default function FindBlood() {
                         </h1>
                         <p className="text-white/50 text-sm sm:text-base">Active emergency blood requests in Kanpur</p>
                     </div>
-                    <button onClick={() => setShowForm(true)}
+                    <button onClick={() => {
+                            setShowForm(true);
+                            toast({ title: '📝 Post your blood request', description: 'Fill in the patient details below to submit an emergency request.' });
+                        }}
                         className="bg-primary text-white font-semibold px-5 sm:px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-primary/90 transition-all active:scale-95 shadow-lg shadow-primary/20 self-start sm:self-auto w-full sm:w-auto">
                         <Plus className="w-5 h-5" /> Post Request
                     </button>
