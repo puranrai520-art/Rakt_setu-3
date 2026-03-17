@@ -50,18 +50,18 @@ export default function FindBlood() {
     const closedRequests = filtered.filter(r => r.status !== 'open');
 
     return (
-        <div className="min-h-screen bg-background py-12">
-            <div className="max-w-6xl mx-auto px-4 md:px-6">
+        <div className="min-h-screen bg-background py-8 sm:py-12">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10">
                     <div>
-                        <h1 className="font-display text-3xl md:text-4xl font-bold text-white mb-2">
+                        <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-1 sm:mb-2">
                             🆘 Blood Requests
                         </h1>
-                        <p className="text-white/50">Active emergency blood requests in Kanpur</p>
+                        <p className="text-white/50 text-sm sm:text-base">Active emergency blood requests in Kanpur</p>
                     </div>
                     <button onClick={() => setShowForm(true)}
-                        className="bg-primary text-white font-semibold px-6 py-3 rounded-full flex items-center gap-2 hover:bg-primary/90 transition-colors self-start">
+                        className="bg-primary text-white font-semibold px-5 sm:px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-primary/90 transition-all active:scale-95 shadow-lg shadow-primary/20 self-start sm:self-auto w-full sm:w-auto">
                         <Plus className="w-5 h-5" /> Post Request
                     </button>
                 </div>
@@ -74,19 +74,19 @@ export default function FindBlood() {
                 )}
 
                 {/* Filters */}
-                <div className="flex flex-wrap gap-3 mb-8">
-                    <div className="flex flex-wrap gap-2">
+                <div className="space-y-3 mb-6 sm:mb-8">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {BLOOD_GROUPS.map(g => (
                             <button key={g} onClick={() => setFilterGroup(g)}
-                                className={`px-3 py-1.5 rounded-full text-sm font-semibold transition-colors ${filterGroup === g ? 'bg-primary text-white' : 'bg-card border border-white/10 text-white/60 hover:text-white'}`}>
+                                className={`px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${filterGroup === g ? 'bg-primary text-white' : 'bg-card border border-white/10 text-white/60 hover:text-white'}`}>
                                 {g}
                             </button>
                         ))}
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {['All', 'critical', 'urgent', 'normal'].map(u => (
                             <button key={u} onClick={() => setFilterUrgency(u)}
-                                className={`px-3 py-1.5 rounded-full text-sm capitalize transition-colors ${filterUrgency === u ? 'bg-white/20 text-white' : 'bg-card border border-white/10 text-white/60 hover:text-white'}`}>
+                                className={`px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm capitalize transition-colors ${filterUrgency === u ? 'bg-white/20 text-white' : 'bg-card border border-white/10 text-white/60 hover:text-white'}`}>
                                 {u}
                             </button>
                         ))}
@@ -94,18 +94,18 @@ export default function FindBlood() {
                 </div>
 
                 {/* Stats bar */}
-                <div className="flex gap-4 mb-8">
-                    <div className="bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-2 text-sm">
-                        <span className="text-red-400 font-bold">{openRequests.filter(r => r.urgency === 'critical').length}</span>
-                        <span className="text-white/50 ml-2">Critical</span>
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6 sm:mb-8">
+                    <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-3 sm:px-4 py-2.5 text-center sm:text-left">
+                        <span className="text-red-400 font-bold text-lg sm:text-xl block sm:inline">{openRequests.filter(r => r.urgency === 'critical').length}</span>
+                        <span className="text-white/50 text-xs sm:text-sm sm:ml-2 block sm:inline">Critical</span>
                     </div>
-                    <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg px-4 py-2 text-sm">
-                        <span className="text-orange-400 font-bold">{openRequests.filter(r => r.urgency === 'urgent').length}</span>
-                        <span className="text-white/50 ml-2">Urgent</span>
+                    <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl px-3 sm:px-4 py-2.5 text-center sm:text-left">
+                        <span className="text-orange-400 font-bold text-lg sm:text-xl block sm:inline">{openRequests.filter(r => r.urgency === 'urgent').length}</span>
+                        <span className="text-white/50 text-xs sm:text-sm sm:ml-2 block sm:inline">Urgent</span>
                     </div>
-                    <div className="bg-primary/10 border border-primary/20 rounded-lg px-4 py-2 text-sm">
-                        <span className="text-primary font-bold">{openRequests.length}</span>
-                        <span className="text-white/50 ml-2">Total Open</span>
+                    <div className="bg-primary/10 border border-primary/20 rounded-xl px-3 sm:px-4 py-2.5 text-center sm:text-left">
+                        <span className="text-primary font-bold text-lg sm:text-xl block sm:inline">{openRequests.length}</span>
+                        <span className="text-white/50 text-xs sm:text-sm sm:ml-2 block sm:inline">Total Open</span>
                     </div>
                 </div>
 

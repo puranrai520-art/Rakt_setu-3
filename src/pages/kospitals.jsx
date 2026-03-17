@@ -48,7 +48,7 @@ export default function Hospitals() {
                     className="mb-10 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114312.51528009187!2d80.25598103996941!3d26.44715007162656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c4770b127c46f%3A0x1778302a9fbe7b41!2sKanpur%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1773767413430!5m2!1sen!2sin"
-                        width="100%" height="400" style={{ border: 0 }} allowFullScreen loading="lazy"
+                        width="100%" height="300" className="sm:h-[400px]" style={{ border: 0 }} allowFullScreen loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade" title="Kanpur Map"
                     />
                 </motion.div>

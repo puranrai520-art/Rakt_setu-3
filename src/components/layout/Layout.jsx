@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
-import Footer from './Footer';
+import Footer from './footer';
 import RealtimeAlertListener from '../emergency/RealtimeAlertListener';
 
 export default function Layout() {
