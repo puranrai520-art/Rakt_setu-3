@@ -7,6 +7,8 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import PageNotFound from '@/lib/PageNotFound';
 import Layout from '@/components/layout/Layout';
 import BloodLoader from '@/components/ui/BloodLoader';
+import { useState } from 'react';
+import AppLoader from '@/components/ui/AppLoader';
 
 // Page imports
 import Home from '@/pages/home';
@@ -74,6 +76,16 @@ const AuthenticatedApp = () => {
 };
 
 function App() {
+    const [isLoading, setIsLoading] = useState(true);
+
+    const handleLoaderComplete = () => {
+        setIsLoading(false);
+    };
+
+    if (isLoading) {
+        return <AppLoader onComplete={handleLoaderComplete} />;
+    }
+
     return (
         <AuthProvider>
             <QueryClientProvider client={queryClientInstance}>
