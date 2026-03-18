@@ -6,6 +6,7 @@ import { SignIn, SignUp, SignedIn, SignedOut } from '@clerk/clerk-react';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import PageNotFound from '@/lib/PageNotFound';
 import Layout from '@/components/layout/Layout';
+import BloodLoader from '@/components/ui/BloodLoader';
 
 // Page imports
 import Home from '@/pages/home';
@@ -21,14 +22,7 @@ const AuthenticatedApp = () => {
     const { isLoadingAuth } = useAuth();
 
     if (isLoadingAuth) {
-        return (
-            <div className="fixed inset-0 flex items-center justify-center bg-background">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="w-10 h-10 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
-                    <span className="text-white/40 text-sm font-body">Loading RaktSetu...</span>
-                </div>
-            </div>
-        );
+        return <BloodLoader />;
     }
 
     return (

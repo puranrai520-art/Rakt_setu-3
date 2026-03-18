@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, AlertTriangle } from 'lucide-react';
+import VideoBackground from '@/components/ui/VideoBackground';
 
 function BloodDrop3D() {
     return (
@@ -41,9 +42,11 @@ function BloodDrop3D() {
 export default function HeroSection({ requestCount }) {
     return (
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-            {/* Background */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black via-background to-background" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(200,16,46,0.15)_0%,transparent_60%)]" />
+            {/* Video Background */}
+            <VideoBackground 
+                src="/videos/blood-donation-hero.mp4" 
+                poster="/images/hero-poster.jpg"
+            />
 
             {/* Ambient glow */}
             <motion.div

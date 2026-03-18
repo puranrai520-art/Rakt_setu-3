@@ -112,25 +112,31 @@ export default function HospitalDashboard() {
 
     // Real-time subscription
     useEffect(() => {
-        const unsubscribe = BloodRequest.subscribe((event) => {
-            if (event.type === 'create' && event.data) {
-                qc.invalidateQueries({ queryKey: ['hospital_dashboard_requests'] });
-                setNewIds(prev => new Set([...prev, event.data.id]));
-                if (soundOn) playNotificationPop();
-                toast({
-                    title: `🆘 New ${event.data.blood_group || ''} Request!`,
-                    description: `${event.data.patient_name || 'Patient'} needs blood at ${event.data.hospital_name || 'hospital'}`,
-                });
-                // Clear "new" highlight after 8s
-                setTimeout(() => {
-                    setNewIds(prev => { const n = new Set(prev); n.delete(event.data.id); return n; });
-                }, 8000);
-            }
-            if (event.type === 'update' || event.type === 'delete') {
-                qc.invalidateQueries({ queryKey: ['hospital_dashboard_requests'] });
-            }
-        });
-        return () => unsubscribe();
+        let unsubscribe = null;
+        const setupSubscription = async () => {
+            unsubscribe = await BloodRequest.subscribe((event) => {
+                if (event.type === 'create' && event.data) {
+                    qc.invalidateQueries({ queryKey: ['hospital_dashboard_requests'] });
+                    setNewIds(prev => new Set([...prev, event.data.id]));
+                    if (soundOn) playNotificationPop();
+                    toast({
+                        title: `🆘 New ${event.data.blood_group || ''} Request!`,
+                        description: `${event.data.patient_name || 'Patient'} needs blood at ${event.data.hospital_name || 'hospital'}`,
+                    });
+                    // Clear "new" highlight after 8s
+                    setTimeout(() => {
+                        setNewIds(prev => { const n = new Set(prev); n.delete(event.data.id); return n; });
+                    }, 8000);
+                }
+                if (event.type === 'update' || event.type === 'delete') {
+                    qc.invalidateQueries({ queryKey: ['hospital_dashboard_requests'] });
+                }
+            });
+        };
+        setupSubscription();
+        return () => {
+            if (typeof unsubscribe === 'function') unsubscribe();
+        };
     }, [qc, toast, soundOn]);
 
     const openRequests = requests.filter(r => r.status === 'open');
